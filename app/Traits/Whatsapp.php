@@ -370,7 +370,7 @@ trait Whatsapp
         return Storage::url($filePath);
     }
 
-    private function formatBody($context='', $user_id)
+    private function formatBody($context, $user_id)
     {
         if ($context == '') {
             return $context;
