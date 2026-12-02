@@ -49,7 +49,8 @@ trait Whatsapp
          
         //sending data to whatsapp server       
         try {
-            $response=Http::post($whatsServer.'/chats/send?id='.$session_id,$body);
+            $response=Http::withHeaders(['X-WA-API-Key' => config('services.whatsapp_server.api_key')])
+                ->post($whatsServer.'/chats/send?id='.$session_id,$body);
             $status=$response->status();
 
             if ($status != 200) {
@@ -74,7 +75,8 @@ trait Whatsapp
         $session_id='device_'.$device_id;
         $whatsServer=env('WA_SERVER_URL');
 
-        $response=Http::get($whatsServer.'/chats?id='.$session_id);
+        $response=Http::withHeaders(['X-WA-API-Key' => config('services.whatsapp_server.api_key')])
+            ->get($whatsServer.'/chats?id='.$session_id);
         $status=$response->status();
 
         if ($status != 200) {
@@ -106,7 +108,8 @@ trait Whatsapp
         $session_id='device_'.$device_id;
         $whatsServer=env('WA_SERVER_URL');
 
-        $response=Http::get($whatsServer.'/groups?id='.$session_id);
+        $response=Http::withHeaders(['X-WA-API-Key' => config('services.whatsapp_server.api_key')])
+            ->get($whatsServer.'/groups?id='.$session_id);
         $status=$response->status();
 
         if ($status != 200) {
@@ -170,7 +173,8 @@ trait Whatsapp
          
         //sending data to whatsapp server       
         try {
-            $response=Http::post($whatsServer.'/groups/send?id='.$session_id,$body);
+            $response=Http::withHeaders(['X-WA-API-Key' => config('services.whatsapp_server.api_key')])
+                ->post($whatsServer.'/groups/send?id='.$session_id,$body);
             $status=$response->status();
 
             if ($status != 200) {
@@ -395,7 +399,8 @@ trait Whatsapp
         
          try {
 
-            $response=Http::get($url);
+            $response=Http::withHeaders(['X-WA-API-Key' => config('services.whatsapp_server.api_key')])
+                ->get($url);
             $status=$response->status();
 
             if ($status != 200) {

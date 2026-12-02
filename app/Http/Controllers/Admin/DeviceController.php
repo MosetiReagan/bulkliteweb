@@ -67,7 +67,8 @@ class DeviceController extends Controller
 
         try {
            if ($device->status == 1) {
-            Http::delete(env('WA_SERVER_URL').'/sessions/delete/device_'.$device->id);
+            Http::withHeaders(['X-WA-API-Key' => config('services.whatsapp_server.api_key')])
+                ->delete(env('WA_SERVER_URL').'/sessions/delete/device_'.$device->id);
          }
         } catch (Exception $e) {
             

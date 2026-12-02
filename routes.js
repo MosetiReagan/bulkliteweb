@@ -3,8 +3,11 @@ import sessionsRoute from './routes/sessionsRoute.js'
 import chatsRoute from './routes/chatsRoute.js'
 import groupsRoute from './routes/groupsRoute.js'
 import response from './response.js'
+import apiKey from './middlewares/apiKey.js'
 
 const router = Router()
+
+router.use(apiKey)
 
 router.use('/sessions', sessionsRoute)
 router.use('/chats', chatsRoute)
