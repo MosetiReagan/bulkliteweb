@@ -1,30 +1,20 @@
 import 'dotenv/config'
-import express from 'express'
+import createApp from './httpApp.js'
 import nodeCleanup from 'node-cleanup'
 import routes from './routes.js'
 import { init, cleanup } from './whatsapp.js'
-import cors from 'cors'
 
-const app = express()
+const app = createApp(routes)
 
-const host = process.env.WA_SERVER_HOST || undefined
+const host = process.env.WA_SERVER_HOST || '127.0.0.1'
 const port = parseInt(process.env.WA_SERVER_PORT ?? 8000)
-
-app.use(cors())
-app.use(express.urlencoded({ extended: true }))
-app.use(express.json())
-app.use('/', routes)
 
 const listenerCallback = () => {
     init()
     console.log(`Server is listening on http://${host ? host : 'localhost'}:${port}`)
 }
 
-if (host) {
-    app.listen(port, host, listenerCallback)
-} else {
-    app.listen(port, listenerCallback)
-}
+app.listen(port, host, listenerCallback)
 
 nodeCleanup(cleanup)
 

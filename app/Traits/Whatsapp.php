@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Models\Device;
 use App\Models\Template;
 use App\Models\Smstransaction;
-use Http;
+use App\Services\WhatsAppClient;
 trait Whatsapp
 {
     private function messageSend($data,$from, $reciver,$type,$filter=false,$delay = 0)
@@ -40,7 +40,7 @@ trait Whatsapp
         $formatedBody= $filter == false ? $this->formatArray($data,$message,$type) : $data;
         
         //get server url
-        $whatsServer=env('WA_SERVER_URL');
+        $whatsServer=config('services.whatsapp.url');
         
         //formating array before sending data to server
         $body['receiver']=$reciver;
@@ -49,7 +49,7 @@ trait Whatsapp
          
         //sending data to whatsapp server       
         try {
-            $response=Http::post($whatsServer.'/chats/send?id='.$session_id,$body);
+            $response=WhatsAppClient::request()->post($whatsServer.'/chats/send?id='.$session_id,$body);
             $status=$response->status();
 
             if ($status != 200) {
@@ -72,9 +72,9 @@ trait Whatsapp
     private function getChats($device_id)
     {
         $session_id='device_'.$device_id;
-        $whatsServer=env('WA_SERVER_URL');
+        $whatsServer=config('services.whatsapp.url');
 
-        $response=Http::get($whatsServer.'/chats?id='.$session_id);
+        $response=WhatsAppClient::request()->get($whatsServer.'/chats?id='.$session_id);
         $status=$response->status();
 
         if ($status != 200) {
@@ -104,9 +104,9 @@ trait Whatsapp
     public function getGroupList($device_id)
     {
         $session_id='device_'.$device_id;
-        $whatsServer=env('WA_SERVER_URL');
+        $whatsServer=config('services.whatsapp.url');
 
-        $response=Http::get($whatsServer.'/groups?id='.$session_id);
+        $response=WhatsAppClient::request()->get($whatsServer.'/groups?id='.$session_id);
         $status=$response->status();
 
         if ($status != 200) {
@@ -161,7 +161,7 @@ trait Whatsapp
         $formatedBody= $filter == false ? $this->formatArray($data,$message,$type) : $data;
         
         //get server url
-        $whatsServer=env('WA_SERVER_URL');
+        $whatsServer=config('services.whatsapp.url');
         
         //formating array before sending data to server
         $body['receiver']=$reciver;
@@ -170,7 +170,7 @@ trait Whatsapp
          
         //sending data to whatsapp server       
         try {
-            $response=Http::post($whatsServer.'/groups/send?id='.$session_id,$body);
+            $response=WhatsAppClient::request()->post($whatsServer.'/groups/send?id='.$session_id,$body);
             $status=$response->status();
 
             if ($status != 200) {
@@ -389,13 +389,13 @@ trait Whatsapp
 
     private function groupMetaData($group_id, $device_id)
     {
-        $whatsServer=env('WA_SERVER_URL');
+        $whatsServer=config('services.whatsapp.url');
         $device_id='device_'.$device_id;
         $url = $whatsServer.'/groups/meta/'.$group_id.'?id='.$device_id;
         
          try {
 
-            $response=Http::get($url);
+            $response=WhatsAppClient::request()->get($url);
             $status=$response->status();
 
             if ($status != 200) {

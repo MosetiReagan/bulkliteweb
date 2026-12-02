@@ -11,7 +11,7 @@ use App\Models\Template;
 use App\Models\User;
 use DB;
 use Auth;
-use Http;
+use App\Services\WhatsAppClient;
 use Session;
 use Carbon\Carbon;
 use App\Traits\Whatsapp;
@@ -114,7 +114,7 @@ class DeviceController extends Controller
         abort_if(empty($device),404);
 
         $id=$device->id;
-        $response=Http::post(env('WA_SERVER_URL').'/sessions/add',[
+        $response=WhatsAppClient::request()->post(config('services.whatsapp.url').'/sessions/add',[
                 'id'       =>'device_'.$id,
                 'isLegacy' =>false
         ]);
@@ -141,7 +141,7 @@ class DeviceController extends Controller
        abort_if(empty($device),404);
 
        $id=$device->id;
-       $response=Http::get(env('WA_SERVER_URL').'/sessions/status/device_'.$id);
+       $response=WhatsAppClient::request()->get(config('services.whatsapp.url').'/sessions/status/device_'.$id);
 
        $device->status= $response->status() == 200 ? 1 : 0; 
        if ($response->status() == 200) {
@@ -279,7 +279,7 @@ class DeviceController extends Controller
        $device->save();
 
        $id=$device->id;
-       $response=Http::delete(env('WA_SERVER_URL').'/sessions/delete/device_'.$id);
+       $response=WhatsAppClient::request()->delete(config('services.whatsapp.url').'/sessions/delete/device_'.$id);
 
       return response()->json(['message'=>__('Congratulations! Your Device Successfully Logout')]);
 
@@ -360,7 +360,7 @@ class DeviceController extends Controller
         abort_if(empty($device),404);
         try {
            if ($device->status == 1) {
-            Http::delete(env('WA_SERVER_URL').'/sessions/delete/device_'.$device->id);
+            WhatsAppClient::request()->delete(config('services.whatsapp.url').'/sessions/delete/device_'.$device->id);
          }
         } catch (Exception $e) {
             

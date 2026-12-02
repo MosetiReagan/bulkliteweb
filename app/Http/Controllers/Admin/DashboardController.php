@@ -11,7 +11,7 @@ use App\Models\Device;
 use App\Models\Plan;
 use App\Models\Smstransaction;
 use Carbon\Carbon;
-use Http;
+use App\Services\WhatsAppClient;
 class DashboardController extends Controller
 {
     public function index()
@@ -83,7 +83,7 @@ class DashboardController extends Controller
 
     public function waServerStatus()
     {
-        $response = Http::get(env('WA_SERVER_URL').'/sessions/server-status');
+        $response = WhatsAppClient::request()->get(config('services.whatsapp.url').'/sessions/server-status');
 
         return response()->json(['status'=>$response->status()]);
     }

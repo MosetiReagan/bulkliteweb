@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Device;
 use App\Traits\Notifications;
 use Auth;
-use Http;
+use App\Services\WhatsAppClient;
 class DeviceController extends Controller
 {
     use Notifications;
@@ -67,7 +67,7 @@ class DeviceController extends Controller
 
         try {
            if ($device->status == 1) {
-            Http::delete(env('WA_SERVER_URL').'/sessions/delete/device_'.$device->id);
+            WhatsAppClient::request()->delete(config('services.whatsapp.url').'/sessions/delete/device_'.$device->id);
          }
         } catch (Exception $e) {
             

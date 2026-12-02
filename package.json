@@ -5,11 +5,12 @@
   "main": "app.js",
   "type": "module",
   "scripts": {
-    "start": "node ."
+    "start": "node .",
+    "test": "node --test tests/*.test.js"
   },
   "author": "mdmaruf",
   "engines": {
-    "node": ">=14.5.0"
+    "node": ">=18.0.0"
   },
   "dependencies": {
     "@adiwajshing/baileys": "^5.0.0",

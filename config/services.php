@@ -14,6 +14,11 @@ return [
     |
     */
 
+    'whatsapp' => [
+        'url' => env('WA_SERVER_URL', 'http://127.0.0.1:8000'),
+        'api_key' => env('WA_SERVER_API_KEY'),
+    ],
+
     'mailgun' => [
         'domain' => env('MAILGUN_DOMAIN'),
         'secret' => env('MAILGUN_SECRET'),

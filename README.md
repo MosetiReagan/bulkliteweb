@@ -10,8 +10,8 @@ separate dependency installation and test commands.
 
 - PHP 8.1 or newer with the extensions required by Composer dependencies
 - Composer
-- Node.js and npm (the Node package declares Node.js 14.5 or newer; use a
-  currently supported Node.js LTS release)
+- Node.js 18 or newer and npm; use a currently supported Node.js LTS release
+  such as Node.js 22
 - A database configured for the Laravel application
 
 ## Local setup
@@ -35,12 +35,40 @@ npm ci
 npm start
 ```
 
+## WhatsApp service authentication
+
+Generate a unique server credential before starting either runtime:
+
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+Store that value as `WA_SERVER_API_KEY` in the private environment file shared by
+PHP and Node. Never put the value in a URL, frontend bundle or Git. Restart the
+Node process and run `php artisan config:clear` (or rebuild the deployment's
+configuration cache) after changing it. Laravel's WhatsApp client sends the key
+in `X-WA-API-Key`; external service clients must send that header too. Requests
+without a matching key return 401; an unconfigured service returns 503. This is
+an intentional security change for previously unauthenticated clients.
+The same key also authenticates Node callbacks to Laravel
+(`/api/set-device-status/*` and `/api/send-webhook/*`); update and restart both
+runtimes together. Callback requests do not follow redirects.
+
+The Node listener defaults to `127.0.0.1`. Keep it on a private interface; if
+remote access is required, set `WA_SERVER_HOST` explicitly and use TLS and a
+firewall. A shared service key does not provide per-user authorization; user
+access must continue through the authenticated Laravel application.
+
 ## Checks and limits
 
-`php artisan test` runs the checked-in Laravel example tests. `node --check app.js`
-checks the Node entry point's syntax; there is no Node test suite in the
-repository. This checkout has no CI workflow or documented deployment
-qualification. The Laravel and Node dependencies are old and should be audited
+`npm test` runs Node authentication and HTTP boundary tests.
+`php artisan test --filter=WhatsApp` tests the PHP client and callback middleware;
+`php artisan test` also includes the original Laravel example tests.
+This checkout has no documented deployment qualification. The WhatsApp runtime
+in `whatsapp.js` is inherited obfuscated code and includes a third-party license
+verification request capable of modifying the environment file. The new service
+key is attached only to the two first-party callbacks, never to that third-party
+request. That legacy behavior requires a separate source/provenance review. The Laravel and Node dependencies are old and should be audited
 and updated before exposing either service to untrusted traffic.
 
 No license file is present, so this README does not grant reuse rights.
