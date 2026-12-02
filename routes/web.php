@@ -13,13 +13,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-   Route::get('/test',function(){
-    // $arr= [
-        \DB::statement("ALTER TABLE `devices` ADD `hook_url` TEXT NULL AFTER `status`");
-   // ];
-   });
-
-
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::group(['prefix' => 'cron', 'as' => 'cron.'], function (){
