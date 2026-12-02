@@ -10,7 +10,8 @@
 				<h4>{{ __('Execute Schedule Messages') }}</h4>
 			</div>
 			<div class="card-body">
-				<div class="code"><p class="text-white">curl -s {{ url('/cron/execute-schedule') }}</p></div>
+				<div class="code"><p class="text-white">curl -s -H "X-WA-API-Key: $WA_SERVER_API_KEY" {{ url('/cron/execute-schedule') }}</p></div>
+				<p>{{ __('Set WA_SERVER_API_KEY in the cron environment using the value from your private application configuration.') }}</p>
 				<br>
 				<strong>{{ __('Run Every 1 Minutes') }}</strong>
 			</div>
@@ -24,7 +25,7 @@
 				<h4>{{ __('Execute webhooks requests') }}</h4>
 			</div>
 			<div class="card-body">
-				<div class="code"><p class="text-white">curl -s {{ url('/cron/execute-webhook') }}</p></div>
+				<div class="code"><p class="text-white">curl -s -H "X-WA-API-Key: $WA_SERVER_API_KEY" {{ url('/cron/execute-webhook') }}</p></div>
 				<br>
 				<strong>{{ __('Run Every 1 Minutes') }}</strong>
 			</div>
@@ -38,7 +39,7 @@
 				<h4>{{ __('Notify to customer before expire the subscription') }}</h4>
 			</div>
 			<div class="card-body">
-				<div class="code"><p class="text-white">curl -s {{ url('/cron/notify-to-user') }}</p></div>
+				<div class="code"><p class="text-white">curl -s -H "X-WA-API-Key: $WA_SERVER_API_KEY" {{ url('/cron/notify-to-user') }}</p></div>
 				<br>
 				<strong>{{ __('Everyday') }}</strong>
 			</div>
@@ -52,7 +53,7 @@
 				<h4>{{ __('Remove Junk Devices') }}</h4>
 			</div>
 			<div class="card-body">
-				<div class="code"><p class="text-white">curl -s {{ url('/cron/remove-junk-device') }}</p></div>
+				<div class="code"><p class="text-white">curl -s -H "X-WA-API-Key: $WA_SERVER_API_KEY" {{ url('/cron/remove-junk-device') }}</p></div>
 				<br>
 				<strong>{{ __('Everyday') }}</strong>
 			</div>
