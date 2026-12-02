@@ -54,6 +54,10 @@ The same key also authenticates Node callbacks to Laravel
 (`/api/set-device-status/*` and `/api/send-webhook/*`); update and restart both
 runtimes together. Callback requests do not follow redirects.
 
+The four `/cron/*` maintenance endpoints also require `X-WA-API-Key`.
+Update existing scheduled HTTP jobs to include this private header; unauthenticated
+jobs now fail with 401 instead of executing. Keep the key out of job URLs and logs.
+
 The Node listener defaults to `127.0.0.1`. Keep it on a private interface; if
 remote access is required, set `WA_SERVER_HOST` explicitly and use TLS and a
 firewall. A shared service key does not provide per-user authorization; user
