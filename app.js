@@ -1,8 +1,13 @@
 import 'dotenv/config'
+import { mkdirSync } from 'node:fs'
+import { join } from 'node:path'
+import dirname from './dirname.js'
 import createApp from './httpApp.js'
 import nodeCleanup from 'node-cleanup'
 import routes from './routes.js'
 import { init, cleanup } from './whatsapp.js'
+
+mkdirSync(join(dirname, 'sessions'), { recursive: true, mode: 0o700 })
 
 const app = createApp(routes)
 
