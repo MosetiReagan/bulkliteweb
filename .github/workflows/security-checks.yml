@@ -1,0 +1,45 @@
+name: Security regression checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node-authentication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      # Boundary tests do not need native media processing or install hooks.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Check Node entry point and callback syntax
+        run: |
+          node --check app.js
+          node --check httpApp.js
+          node --check callbackAuth.js
+          node --check whatsapp.js
+
+  php-authorization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: bcmath, curl, dom, mbstring, pdo_sqlite, xml
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --prefer-dist --no-progress --no-scripts
+      - run: composer validate --strict && composer check-platform-reqs
+      - run: cp .env.example .env
+      - name: Run focused authentication and ownership regressions
+        run: php vendor/bin/phpunit --filter='WhatsApp|RouteSafety|BulkMessageAuthorization' --fail-on-warning --fail-on-risky --fail-on-deprecation

@@ -66,13 +66,17 @@ access must continue through the authenticated Laravel application.
 ## Checks and limits
 
 `npm test` runs Node authentication and HTTP boundary tests.
-`php artisan test --filter=WhatsApp` tests the PHP client and callback middleware;
+`php artisan test --filter='WhatsApp|RouteSafety|BulkMessageAuthorization'`
+runs the focused PHP authentication, route safety and ownership regressions;
 `php artisan test` also includes the original Laravel example tests.
+The security regression workflow runs the focused Node and PHP checks on pushes
+and pull requests. It does not exercise real WhatsApp accounts or payment providers.
 This checkout has no documented deployment qualification. The WhatsApp runtime
 in `whatsapp.js` is inherited obfuscated code and includes a third-party license
 verification request capable of modifying the environment file. The new service
 key is attached only to the two first-party callbacks, never to that third-party
-request. That legacy behavior requires a separate source/provenance review. The Laravel and Node dependencies are old and should be audited
-and updated before exposing either service to untrusted traffic.
+request. That legacy behavior requires a separate source/provenance review.
+The legacy WhatsApp dependency chain still has unresolved security advisories;
+a successful authentication check does not qualify live messaging or payment flows.
 
 No license file is present, so this README does not grant reuse rights.
