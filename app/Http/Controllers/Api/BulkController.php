@@ -37,9 +37,16 @@ class BulkController extends Controller
 
        // dd($request->all());
         $user=User::where('status',1)->where('will_expire','>',now())->where('authkey',$request->authkey)->first();
-        $app=App::where('key',$request->appkey)->whereHas('device')->with('device')->where('status',1)->first();
+        if ($user == null) {
+            return response()->json(['error'=>'Invalid Auth and AppKey'],401);
+        }
 
-        if ($user == null || $app == null) {
+        $app=App::where('key',$request->appkey)->where('user_id',$user->id)
+            ->whereHas('device', function ($query) use ($user) {
+                $query->where('user_id',$user->id);
+            })->with('device')->where('status',1)->first();
+
+        if ($app == null) {
             return response()->json(['error'=>'Invalid Auth and AppKey'],401);
         }
 
